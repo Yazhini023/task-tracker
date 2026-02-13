@@ -47,18 +47,23 @@ public class SecurityConfig {
 				.sessionManagement(session -> session
 				.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-                .requestMatchers( 
+                .requestMatchers(
                 		        "/login.html",
 				                "/profile.html",
 				                "/",
-				                "/index.html",
+				                "/api/**",
+				              
+				                "/*.js",
+				                "/*.css",
+				                "/*.ico",
+				                "/assets/**",
 				                "/css/**",
 				                "/js/**",
 				                "/images/**",
 				                "/index.html",
 				                "/docs.html",
 				                "/auth/login",
-				                "/auth/logout", 
+				                "/auth/logout",
 				                "/h2-console/**")
                         .permitAll()
                         .requestMatchers("/admin/**")
